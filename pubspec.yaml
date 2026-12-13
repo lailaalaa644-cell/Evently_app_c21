@@ -35,6 +35,20 @@ dependencies:
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
 
+  material_ui: ^1.13.0
+  provider: any
+  firebase_auth: any
+  cloud_firestore: any
+  flutter_svg: any
+  vector_graphics: any
+  flutter_easyloading: any
+  bot_toast: any
+  flutter_bounceable: any
+  firebase_core: any
+  flutter_localizations:
+    sdk: flutter
+  intl: any
+  evently: any
 dev_dependencies:
   flutter_test:
     sdk: flutter
