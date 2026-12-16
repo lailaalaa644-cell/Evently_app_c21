@@ -1,12 +1,16 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:evently_app_c21/core/config/routing/app_routing_name.dart';
 import 'package:evently_app_c21/core/config/theme/app_colors.dart';
 import 'package:evently_app_c21/core/extension/padding_ext.dart';
 import 'package:evently_app_c21/core/firebase_utils/firebase_auth_service.dart';
 import 'package:evently_app_c21/core/gen/assets.gen.dart';
+import 'package:evently_app_c21/core/utils/shared_pref_storge_utils.dart';
 import 'package:evently_app_c21/core/widgets/app_button_widget.dart';
 import 'package:evently_app_c21/core/widgets/app_text_form_field.dart';
 import 'package:evently_app_c21/main.dart';
 import 'package:evently_app_c21/models/auth_data_request.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
@@ -20,10 +24,67 @@ class SignUpView extends StatefulWidget {
 
 class _SignUpViewState extends State<SignUpView> {
   final _formKey = GlobalKey<FormState>();
+
   final _nameController = TextEditingController(text: 'hossam');
   final _emailController = TextEditingController(text: "hossam@example.com");
   final _passwordController = TextEditingController(text: "Hossam123!");
   final _confirmPasswordController = TextEditingController(text: "Hossam123!");
+
+  Future<UserCredential?> signUnWithGoogle() async {
+    await GoogleSignIn().signOut();
+    final googleUser = await GoogleSignIn().signIn();
+
+    if (googleUser == null) return null; 
+
+    final googleAuth = await googleUser.authentication;
+    final credential = GoogleAuthProvider.credential(
+      accessToken: googleAuth.accessToken,
+      idToken: googleAuth.idToken,
+    );
+    return FirebaseAuth.instance.signInWithCredential(credential);
+  }
+Future<void> handleGoogleSignUp() async {
+  try {
+    EasyLoading.show();
+    final result = await signUnWithGoogle();
+    if (result == null) {
+      EasyLoading.dismiss();
+      return;
+    }
+
+    final user = result.user!;
+    final docRef = FirebaseFirestore.instance.collection('users').doc(user.uid);
+    final doc = await docRef.get();
+
+    if (doc.exists) {
+
+      await FirebaseAuth.instance.signOut();
+      await GoogleSignIn().signOut();
+      EasyLoading.showError("Account already exists. Please log in.");
+      return;
+    }
+
+    await docRef.set({
+      'uid': user.uid,
+      'name': user.displayName ?? '',
+      'email': user.email ?? '',
+      'photoUrl': user.photoURL ?? '',
+      'createdAt': FieldValue.serverTimestamp(),
+    });
+
+    EasyLoading.dismiss();
+    if (!mounted) return;
+    await SharedPrefStorgeUtils.setbool("isSignUp", true);
+    Navigator.pushNamedAndRemoveUntil(
+      context,
+      AppRoutingNames.layout,
+      (route) => false,
+    );
+  } catch (e) {
+    debugPrint("Google sign-up error: $e");
+    EasyLoading.showError("Sign up failed. Please try again.");
+  }
+}
 
   @override
   Widget build(BuildContext context) {
@@ -198,7 +259,7 @@ class _SignUpViewState extends State<SignUpView> {
               ),
               AppButtonWidget(
                 backgroundColor: AppColors.white,
-                onPressed: () {},
+                onPressed: handleGoogleSignUp,
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   spacing: 8,

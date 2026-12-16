@@ -33,10 +33,7 @@ class DefaultFirebaseOptions {
           'you can reconfigure this by running the FlutterFire CLI again.',
         );
       case TargetPlatform.windows:
-        throw UnsupportedError(
-          'DefaultFirebaseOptions have not been configured for windows - '
-          'you can reconfigure this by running the FlutterFire CLI again.',
-        );
+        return windows;
       case TargetPlatform.linux:
         throw UnsupportedError(
           'DefaultFirebaseOptions have not been configured for linux - '
@@ -50,18 +47,28 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyAH5Zi_IEmc-b_OJ9wJgkWeOdvJ7XbYnR0',
-    appId: '1:831615477827:android:c418ee069d1bbebee64cf6',
-    messagingSenderId: '831615477827',
-    projectId: 'evently-app-c21-sun',
-    storageBucket: 'evently-app-c21-sun.firebasestorage.app',
+    apiKey: 'AIzaSyDMepwjERJReu04_IWZxfBQHOLiLhI40Og',
+    appId: '1:133289194614:android:a8dabe0b8d4b32aaf45b57',
+    messagingSenderId: '133289194614',
+    projectId: 'evently-app-c21-2026-3407e',
+    storageBucket: 'evently-app-c21-2026-3407e.firebasestorage.app',
   );
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyARBFIuTKoVryKgVSgeQ4VLWrklGdDO49A',
-    appId: '1:831615477827:ios:51df5f05a2726cade64cf6',
-    messagingSenderId: '831615477827',
-    projectId: 'evently-app-c21-sun',
-    storageBucket: 'evently-app-c21-sun.firebasestorage.app',
+    apiKey: 'AIzaSyCS3Cd4WDLJO2LhliklZxcuTgcNSJIHN3g',
+    appId: '1:133289194614:ios:7bce8678a3e8c795f45b57',
+    messagingSenderId: '133289194614',
+    projectId: 'evently-app-c21-2026-3407e',
+    storageBucket: 'evently-app-c21-2026-3407e.firebasestorage.app',
     iosBundleId: 'com.Route.c21.eventlyAppC21',
+  );
+
+  static const FirebaseOptions windows = FirebaseOptions(
+    apiKey: 'AIzaSyBDiO2a9E_iHhFB2EgSxjUo1Gr-ac4f5OY',
+    appId: '1:133289194614:web:189de076f3d3f054f45b57',
+    messagingSenderId: '133289194614',
+    projectId: 'evently-app-c21-2026-3407e',
+    authDomain: 'evently-app-c21-2026-3407e.firebaseapp.com',
+    storageBucket: 'evently-app-c21-2026-3407e.firebasestorage.app',
+    measurementId: 'G-B1JQ6GY31Q',
   );
 }

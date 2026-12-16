@@ -1,12 +1,16 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:evently_app_c21/core/config/routing/app_routing_name.dart';
 import 'package:evently_app_c21/core/config/theme/app_colors.dart';
 import 'package:evently_app_c21/core/extension/padding_ext.dart';
 import 'package:evently_app_c21/core/firebase_utils/firebase_auth_service.dart';
 import 'package:evently_app_c21/core/gen/assets.gen.dart';
+import 'package:evently_app_c21/core/utils/shared_pref_storge_utils.dart';
 import 'package:evently_app_c21/core/widgets/app_button_widget.dart';
 import 'package:evently_app_c21/core/widgets/app_text_form_field.dart';
 import 'package:evently_app_c21/main.dart';
 import 'package:evently_app_c21/models/auth_data_request.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
@@ -22,6 +26,70 @@ class _SignInViewState extends State<SignInView> {
   final _formKey = GlobalKey<FormState>();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
+
+
+Future<UserCredential?> signInWithGoogle() async {
+      await GoogleSignIn().signOut();
+  final googleUser = await GoogleSignIn().signIn();
+  if (googleUser == null) return null;
+
+  final googleAuth = await googleUser.authentication;
+  final credential = GoogleAuthProvider.credential(
+    accessToken: googleAuth.accessToken,
+    idToken: googleAuth.idToken,
+  );
+  return FirebaseAuth.instance.signInWithCredential(credential);
+}
+
+Future<void> handleGoogleSignIn() async {
+  try {
+    debugPrint('1. Starting Google Sign-In');
+
+    final result = await signInWithGoogle();
+    if (result == null) {
+      debugPrint('Google Sign-In cancelled');
+      return;
+    }
+
+    debugPrint('2. Firebase Auth success');
+    debugPrint('UID: ${result.user?.uid}');
+
+    final uid = result.user!.uid;
+
+    debugPrint('3. Checking Firestore...');
+
+    final doc = await FirebaseFirestore.instance
+        .collection('users')
+        .doc(uid)
+        .get(const GetOptions(source: Source.server));
+
+    debugPrint('4. Firestore success: ${doc.exists}');
+
+    if (!doc.exists) {
+      await FirebaseAuth.instance.signOut();
+      await GoogleSignIn().signOut();
+
+      EasyLoading.showError(
+        "Account not found. Please sign up first.",
+      );
+      return;
+    }
+
+    await SharedPrefStorgeUtils.setbool("isLogin", true);
+
+    Navigator.pushNamedAndRemoveUntil(
+      context,
+      AppRoutingNames.layout,
+      (_) => false,
+    );
+
+  } catch (e, st) {
+    debugPrint('Google sign-in error: $e');
+    debugPrint('$st');
+
+    EasyLoading.showError("Login failed. Please try again.");
+  }
+}
 
   @override
   Widget build(BuildContext context) {
@@ -160,7 +228,7 @@ class _SignInViewState extends State<SignInView> {
               SizedBox(height: 12),
               AppButtonWidget(
                 backgroundColor: AppColors.white,
-                onPressed: () {},
+                onPressed: handleGoogleSignIn,
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   spacing: 8,

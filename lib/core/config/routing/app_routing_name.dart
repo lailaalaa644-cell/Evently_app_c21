@@ -1,5 +1,6 @@
 abstract class AppRoutingNames {
   static const String initial = '/';
+  static const String firstOnBoarding = '/first_on_boarding';
   static const String onBoarding = '/on_boarding';
   static const String login = '/login';
   static const String register = '/register';
@@ -7,4 +8,5 @@ abstract class AppRoutingNames {
   static const String layout = '/layout';
   static const String addEvents = '/add_events';
   static const String editEvent = '/edit_event';
+  static const String eventdetails = '/event_details';
 }

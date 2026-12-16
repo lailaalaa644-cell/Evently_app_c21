@@ -13,7 +13,6 @@ abstract class FirebaseAuthService {
         password: data.password,
       );
 
-
       return Future.value(true);
     } on FirebaseAuthException catch (e) {
       log(e.code, name: 'signInError');
@@ -58,6 +57,6 @@ abstract class FirebaseAuthService {
     } catch (e) {
       SnackBarService.showErrorMessage('An error occurred while signing up.');
       return Future.value(false);
-    }
+     }
   }
 }

@@ -30,6 +30,7 @@ abstract class FirestoreServices {
       await docRef.set(data);
       return Future.value(true);
     } catch (error) {
+      print("😘 $error 😘");
       return Future.value(false);
     }
   }
@@ -73,16 +74,26 @@ abstract class FirestoreServices {
     return collectionRef.snapshots();
   }
 
-  /// delete data from firestore [Delete]
-  static Future<void> deleteDataFromFirestore() async {
-    var collectionRef = _getCollectionRef();
-  }
+
+
 
   /// update data from firestore [Update]
-  static Future<void> updateDataFromFirestore(EventDataModel data) async {
+static Future<bool> updateDataFromFirestore(EventDataModel data) async {
+  try {
+    var collectionRef = _getCollectionRef();
+    await collectionRef.doc(data.eventID).update(data.toFirestore());
+    return true;
+  } catch (error) {
+    print("Update error: $error");
+    return false;
+  }
+}
+
+    /// delete data from firestore [Delete]
+   static Future<void> deleteDataFromFirestore(EventDataModel data) async {
     try {
       var collectionRef = _getCollectionRef();
-      await collectionRef.doc(data.eventID).update(data.toFirestore());
+      await collectionRef.doc(data.eventID).delete();
     } catch (error) {}
   }
 }

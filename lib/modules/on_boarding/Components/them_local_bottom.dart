@@ -1,7 +1,6 @@
 
 import 'package:evently_app_c21/core/config/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_bounceable/flutter_bounceable.dart';
 
 class ThemLocalBottom extends StatelessWidget {

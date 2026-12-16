@@ -17,9 +17,26 @@ import 'package:vector_graphics/vector_graphics.dart' as _vg;
 class $AssetsIconsGen {
   const $AssetsIconsGen();
 
+  /// File path: assets/icons/arrow-left.svg
+  SvgGenImage get arrowLeft => const SvgGenImage('assets/icons/arrow-left.svg');
+
+  /// File path: assets/icons/arrow-right.svg
+  SvgGenImage get arrowRight =>
+      const SvgGenImage('assets/icons/arrow-right.svg');
+
   /// File path: assets/icons/arrow_left_icn.svg
   SvgGenImage get arrowLeftIcn =>
       const SvgGenImage('assets/icons/arrow_left_icn.svg');
+
+  /// File path: assets/icons/calendar-add.png
+  AssetGenImage get calendarAdd =>
+      const AssetGenImage('assets/icons/calendar-add.png');
+
+  /// File path: assets/icons/delete.svg
+  SvgGenImage get delete => const SvgGenImage('assets/icons/delete.svg');
+
+  /// File path: assets/icons/edit-2.svg
+  SvgGenImage get edit2 => const SvgGenImage('assets/icons/edit-2.svg');
 
   /// File path: assets/icons/error_icn.png
   AssetGenImage get errorIcn =>
@@ -37,6 +54,9 @@ class $AssetsIconsGen {
 
   /// File path: assets/icons/lock_icn.svg
   SvgGenImage get lockIcn => const SvgGenImage('assets/icons/lock_icn.svg');
+
+  /// File path: assets/icons/moon.svg
+  SvgGenImage get moon => const SvgGenImage('assets/icons/moon.svg');
 
   /// File path: assets/icons/moon_icn.svg
   SvgGenImage get moonIcn => const SvgGenImage('assets/icons/moon_icn.svg');
@@ -67,6 +87,9 @@ class $AssetsIconsGen {
   AssetGenImage get successIcn =>
       const AssetGenImage('assets/icons/success_icn.png');
 
+  /// File path: assets/icons/sun.svg
+  SvgGenImage get sun => const SvgGenImage('assets/icons/sun.svg');
+
   /// File path: assets/icons/sun_icn.svg
   SvgGenImage get sunIcn => const SvgGenImage('assets/icons/sun_icn.svg');
 
@@ -79,12 +102,18 @@ class $AssetsIconsGen {
 
   /// List of all assets
   List<dynamic> get values => [
+    arrowLeft,
+    arrowRight,
     arrowLeftIcn,
+    calendarAdd,
+    delete,
+    edit2,
     errorIcn,
     googleIcn,
     heartIcn,
     homeIcn,
     lockIcn,
+    moon,
     moonIcn,
     profileIcn,
     searchIcn,
@@ -93,6 +122,7 @@ class $AssetsIconsGen {
     selectedProfileIcn,
     smsIcn,
     successIcn,
+    sun,
     sunIcn,
     userIcn,
     warningIcn,
